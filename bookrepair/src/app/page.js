@@ -9,16 +9,23 @@ import { CATEGORIES, getIcon, getErrorMessage } from "./lib/helpers";
 
 function Home() {
   const [services, setServices] = useState([]);
-  const [bookings, setBookings] = useState([]);
+  const [bookingsCount, setBookingsCount] = useState(0);
+  const [completed, setCompleted] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    // both requests are used for the numbers and the popular services
-    Promise.all([api.get("/services"), api.get("/bookings")])
+    // this page is public, so it asks only for the booking totals (sent in the
+    // X-Total-Count header) and never downloads the customers' details
+    Promise.all([
+      api.get("/services"),
+      api.get("/bookings", { params: { _page: 1, _limit: 1 } }),
+      api.get("/bookings", { params: { status: "Completed", _page: 1, _limit: 1 } }),
+    ])
       .then((responses) => {
         setServices(responses[0].data);
-        setBookings(responses[1].data);
+        setBookingsCount(Number(responses[1].headers["x-total-count"]) || 0);
+        setCompleted(Number(responses[2].headers["x-total-count"]) || 0);
         setLoading(false);
       })
       .catch((error) => {
@@ -27,8 +34,6 @@ function Home() {
         setLoading(false);
       });
   }, []);
-
-  const completed = bookings.filter((booking) => booking.status === "Completed").length;
 
   return (
     <div>
@@ -67,7 +72,7 @@ function Home() {
               <div className="col-md-4">
                 <div className="stat-card">
                   <i className="fa-solid fa-calendar-days stat-icon"></i>
-                  <h3>{bookings.length}</h3>
+                  <h3>{bookingsCount}</h3>
                   <p>Bookings Made</p>
                 </div>
               </div>
