@@ -16,7 +16,7 @@ function AdminBookings() {
 
   const [bookings, setBookings] = useState([]);
   const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState(""); // which filters the list on screen belongs to
   const [error, setError] = useState("");
 
   const [searchInput, setSearchInput] = useState("");
@@ -26,9 +26,11 @@ function AdminBookings() {
   const [page, setPage] = useState(1);
   const [reload, setReload] = useState(0);
 
+  const queryKey = JSON.stringify([search, status, sort, page, reload]);
+  const loading = loadedKey !== queryKey;
+
   useEffect(() => {
-    setLoading(true);
-    setError("");
+    let ignore = false; // true when the filters changed before this answer arrived
 
     const params = { _page: page, _limit: LIMIT };
     if (search) {
@@ -52,17 +54,24 @@ function AdminBookings() {
     api
       .get("/bookings", { params: params })
       .then((response) => {
+        if (ignore) return;
         setBookings(response.data);
+        setError("");
         // JSON Server sends the total number of results in this header
         setTotal(Number(response.headers["x-total-count"]) || 0);
-        setLoading(false);
+        setLoadedKey(queryKey);
       })
       .catch((error) => {
+        if (ignore) return;
         console.log("error fetching bookings", error);
         setError(getErrorMessage(error, "Could not load the bookings. Please try again."));
-        setLoading(false);
+        setLoadedKey(queryKey);
       });
-  }, [search, status, sort, page, reload]);
+
+    return () => {
+      ignore = true;
+    };
+  }, [search, status, sort, page, queryKey]);
 
   function handleSearch(e) {
     e.preventDefault();
@@ -83,9 +92,18 @@ function AdminBookings() {
     api
       .patch(`/bookings/${booking.id}`, { status: newStatus })
       .then((response) => {
-        setBookings(
-          bookings.map((item) => (item.id === booking.id ? { ...item, status: newStatus } : item))
-        );
+        if (status) {
+          // the booking no longer matches the selected status, so load the list again
+          if (bookings.length === 1 && page > 1) {
+            setPage(page - 1);
+          } else {
+            setReload((count) => count + 1);
+          }
+        } else {
+          setBookings((current) =>
+            current.map((item) => (item.id === booking.id ? { ...item, status: newStatus } : item))
+          );
+        }
         showToast(`${bookingRef(booking.id)} is now ${newStatus}`, "success");
       })
       .catch((error) => {
@@ -108,7 +126,7 @@ function AdminBookings() {
         if (bookings.length === 1 && page > 1) {
           setPage(page - 1);
         } else {
-          setReload(reload + 1);
+          setReload((count) => count + 1);
         }
       })
       .catch((error) => {
@@ -216,7 +234,7 @@ function AdminBookings() {
                     <td>
                       <select
                         className="form-select form-select-sm status-select"
-                        value={booking.status}
+                        value={booking.status || "Pending"}
                         onChange={(e) => changeStatus(booking, e.target.value)}
                       >
                         {STATUSES.map((item) => (
