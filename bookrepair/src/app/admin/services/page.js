@@ -16,6 +16,7 @@ function AdminServices() {
   const [error, setError] = useState("");
   const [editing, setEditing] = useState(null); // the service being edited (or null for add mode)
   const [submitting, setSubmitting] = useState(false);
+  const [addedCount, setAddedCount] = useState(0); // changes the form key, so it is empty after adding
 
   useEffect(() => {
     api
@@ -39,7 +40,7 @@ function AdminServices() {
       api
         .put(`/services/${editing.id}`, { ...editing, ...data })
         .then((response) => {
-          setServices(services.map((item) => (item.id === editing.id ? response.data : item)));
+          setServices((current) => current.map((item) => (item.id === editing.id ? response.data : item)));
           showToast("Service updated successfully!", "success");
           setEditing(null);
           setSubmitting(false);
@@ -55,7 +56,8 @@ function AdminServices() {
     api
       .post("/services", data)
       .then((response) => {
-        setServices([...services, response.data]);
+        setServices((current) => [...current, response.data]);
+        setAddedCount((count) => count + 1);
         showToast("Service added successfully!", "success");
         setSubmitting(false);
       })
@@ -80,7 +82,9 @@ function AdminServices() {
     api
       .delete(`/services/${service.id}`)
       .then((response) => {
-        setServices(services.filter((item) => item.id !== service.id));
+        setServices((current) => current.filter((item) => item.id !== service.id));
+        // close the edit form if this service was open in it
+        setEditing((current) => (current?.id === service.id ? null : current));
         showToast("Service deleted successfully", "success");
       })
       .catch((error) => {
@@ -98,7 +102,7 @@ function AdminServices() {
         <div className="card-body p-4">
           <h5 className="fw-bold mb-3">{editing ? `Edit Service: ${editing.name}` : "Add New Service"}</h5>
           <ServiceForm
-            key={editing ? editing.id : "new"}
+            key={editing ? `edit-${editing.id}` : `new-${addedCount}`}
             initialData={editing}
             buttonText={editing ? "Save Changes" : "Add Service"}
             onSubmit={handleSave}

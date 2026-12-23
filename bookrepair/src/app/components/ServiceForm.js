@@ -6,12 +6,12 @@ import { CATEGORIES } from "../lib/helpers";
 // the parent gives this form a different key for add / edit, so it always starts fresh
 function ServiceForm({ initialData, buttonText, onSubmit, onCancel, submitting }) {
   const [form, setForm] = useState({
-    name: initialData ? initialData.name : "",
-    category: initialData ? initialData.category : "",
-    description: initialData ? initialData.description : "",
-    price: initialData ? initialData.price : "",
-    duration: initialData ? initialData.duration : "",
-    warranty: initialData ? initialData.warranty : "",
+    name: initialData?.name ?? "",
+    category: initialData?.category ?? "",
+    description: initialData?.description ?? "",
+    price: initialData?.price ?? "",
+    duration: initialData?.duration ?? "",
+    warranty: initialData?.warranty ?? "",
   });
   const [errors, setErrors] = useState({});
 
