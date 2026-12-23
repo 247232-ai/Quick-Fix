@@ -1,0 +1,128 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "name": "Phone Screen Replacement",
+      "category": "Phone",
+      "price": 4500,
+      "duration": 60,
+      "warranty": 90,
+      "description": "Cracked or broken phone screen replaced with a quality panel."
+    },
+    {
+      "id": 2,
+      "name": "Laptop Battery Replacement",
+      "category": "Laptop",
+      "price": 6000,
+      "duration": 45,
+      "warranty": 180,
+      "description": "New battery fitted and tested."
+    },
+    {
+      "id": 3,
+      "name": "AC Gas Refill",
+      "category": "AC",
+      "price": 5500,
+      "duration": 90,
+      "warranty": 30,
+      "description": "Gas refill and full cooling check."
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "serviceId": 1,
+      "serviceName": "Phone Screen Replacement",
+      "category": "Phone",
+      "price": 4500,
+      "device": "Samsung A52",
+      "problem": "Screen cracked after a fall",
+      "date": "2026-12-20",
+      "timeSlot": "10:00 AM - 12:00 PM",
+      "serviceType": "Shop Drop-off",
+      "address": "",
+      "customerName": "Ali Khan",
+      "phone": "03001234567",
+      "status": "Pending",
+      "createdAt": "2026-12-13T09:00:00.000Z"
+    },
+    {
+      "customerName": "Syed Shah",
+      "phone": "03829479283",
+      "email": "shah@gmail.com",
+      "serviceId": 1,
+      "serviceName": "Phone Screen Replacement",
+      "category": "Phone",
+      "price": 4500,
+      "device": "Iphone",
+      "problem": "Touch completely not working",
+      "serviceType": "Home Visit",
+      "address": "Lahore,punjab,pakistan",
+      "date": "2026-12-21",
+      "timeSlot": "11:00 AM - 01:00 PM",
+      "status": "Completed",
+      "createdAt": "2026-12-21T15:55:41.838Z",
+      "id": 2
+    },
+    {
+      "serviceId": 1,
+      "device": "Samsung A52",
+      "problem": "Screen cracked",
+      "date": "2026-12-28",
+      "timeSlot": "10:00 AM - 12:00 PM",
+      "customerName": "Ali Khan",
+      "phone": "03001234567",
+      "id": 3
+    },
+    {
+      "serviceId": 1,
+      "device": "Samsung A52",
+      "problem": "Screen cracked",
+      "date": "2026-12-28",
+      "timeSlot": "10:00 AM - 12:00 PM",
+      "customerName": "Ali Khan",
+      "phone": "03001234567",
+      "id": 4
+    },
+    {
+      "serviceId": 1,
+      "device": "Samsung A52",
+      "problem": "Screen cracked",
+      "date": "2026-12-28",
+      "timeSlot": "10:00 AM - 12:00 PM",
+      "customerName": "Ali Khan",
+      "phone": "03001234567",
+      "id": 5
+    },
+    {
+      "serviceId": 1,
+      "device": "Samsung A52",
+      "problem": "Screen cracked",
+      "date": "2026-12-28",
+      "timeSlot": "10:00 AM - 12:00 PM",
+      "customerName": "Ali Khan",
+      "phone": "03001234567",
+      "id": 6
+    },
+    {
+      "serviceId": 2,
+      "device": "Samsung A52",
+      "problem": "Screen cracked",
+      "date": "2026-12-28",
+      "timeSlot": "11:00 AM - 12:00 PM",
+      "customerName": "Ali",
+      "phone": "03053476383",
+      "id": 7
+    },
+    {
+      "serviceId": 2,
+      "device": "Samsung A52",
+      "problem": "Screen cracked",
+      "date": "2026-12-28",
+      "timeSlot": "11:00 AM - 12:00 PM",
+      "customerName": "Ali",
+      "phone": "03053476383",
+      "id": 8
+    }
+  ]
+}
