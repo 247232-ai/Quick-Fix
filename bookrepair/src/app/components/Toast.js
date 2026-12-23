@@ -7,7 +7,7 @@ function Toast({ message, type, onClose }) {
   useEffect(() => {
     const timer = setTimeout(onClose, 3000);
     return () => clearTimeout(timer);
-  }, [message]);
+  }, [onClose]);
 
   return (
     <div className={`app-toast app-toast-${type}`}>

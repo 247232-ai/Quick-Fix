@@ -1,26 +1,20 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import api from "../lib/api";
 import BookingForm from "../components/BookingForm";
+import Loader from "../components/Loader";
 import { useToast } from "../components/ToastProvider";
 import { bookingRef, getErrorMessage } from "../lib/helpers";
 
-function BookPage() {
+function BookRepair() {
   const router = useRouter();
   const { showToast } = useToast();
 
-  const [ready, setReady] = useState(false);
-  const [serviceId, setServiceId] = useState("");
+  // ?service= is in the url when coming from a Book Now button
+  const serviceId = useSearchParams().get("service") || "";
   const [submitting, setSubmitting] = useState(false);
-
-  // read ?service= from the url (coming from a Book Now button)
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setServiceId(params.get("service") || "");
-    setReady(true);
-  }, []);
 
   function handleBook(data) {
     setSubmitting(true);
@@ -54,15 +48,13 @@ function BookPage() {
               <h2 className="fw-bold mb-1">Book a Repair</h2>
               <p className="text-muted mb-4">Fill in the details and we will confirm your booking.</p>
 
-              {ready && (
-                <BookingForm
-                  defaultServiceId={serviceId}
-                  buttonText="Confirm Booking"
-                  onSubmit={handleBook}
-                  submitting={submitting}
-                  cancelHref="/services"
-                />
-              )}
+              <BookingForm
+                defaultServiceId={serviceId}
+                buttonText="Confirm Booking"
+                onSubmit={handleBook}
+                submitting={submitting}
+                cancelHref="/services"
+              />
             </div>
           </div>
         </div>
@@ -90,6 +82,15 @@ function BookPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+// useSearchParams needs a Suspense around it
+function BookPage() {
+  return (
+    <Suspense fallback={<Loader />}>
+      <BookRepair />
+    </Suspense>
   );
 }
 
