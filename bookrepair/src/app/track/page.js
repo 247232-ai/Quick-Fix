@@ -1,49 +1,53 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import api from "../lib/api";
 import StatusBadge from "../components/StatusBadge";
 import Loader from "../components/Loader";
 import { bookingRef, formatDate, formatPrice, getIcon, getErrorMessage } from "../lib/helpers";
 
-function TrackPage() {
-  const [phoneInput, setPhoneInput] = useState("");
-  const [phone, setPhone] = useState("");
+function TrackBookings() {
+  // ?phone= is in the url when coming from a booking page, so search it directly
+  const urlPhone = useSearchParams().get("phone") || "";
+
+  const [phoneInput, setPhoneInput] = useState(urlPhone);
+  const [phone, setPhone] = useState(urlPhone);
+  const [attempt, setAttempt] = useState(0); // goes up on every Find click, so the same number loads again
   const [phoneError, setPhoneError] = useState("");
   const [bookings, setBookings] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState(""); // which search the list on screen belongs to
   const [error, setError] = useState("");
 
-  // 1. If the url has ?phone= (coming from a booking page) search it directly
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const urlPhone = params.get("phone") || "";
-    if (urlPhone) {
-      setPhoneInput(urlPhone);
-      setPhone(urlPhone);
-    }
-  }, []);
+  const queryKey = JSON.stringify([phone, attempt]);
+  const loading = phone !== "" && loadedKey !== queryKey;
 
-  // 2. Load the bookings of this phone number
+  // Load the bookings of this phone number
   useEffect(() => {
     if (!phone) return;
 
-    setLoading(true);
-    setError("");
+    let ignore = false; // true when another search started before this answer arrived
 
     api
       .get("/bookings", { params: { phone: phone, _sort: "id", _order: "desc" } })
       .then((response) => {
+        if (ignore) return;
         setBookings(response.data);
-        setLoading(false);
+        setError("");
+        setLoadedKey(queryKey);
       })
       .catch((error) => {
+        if (ignore) return;
         console.log("error fetching bookings", error);
         setError(getErrorMessage(error, "Could not load your bookings. Please try again."));
-        setLoading(false);
+        setLoadedKey(queryKey);
       });
-  }, [phone]);
+
+    return () => {
+      ignore = true;
+    };
+  }, [phone, queryKey]);
 
   function handleSearch(e) {
     e.preventDefault();
@@ -55,6 +59,7 @@ function TrackPage() {
 
     setPhoneError("");
     setPhone(phoneInput.trim());
+    setAttempt((count) => count + 1);
   }
 
   return (
@@ -123,6 +128,15 @@ function TrackPage() {
         </div>
       )}
     </div>
+  );
+}
+
+// useSearchParams needs a Suspense around it
+function TrackPage() {
+  return (
+    <Suspense fallback={<Loader text="Loading..." />}>
+      <TrackBookings />
+    </Suspense>
   );
 }
 
