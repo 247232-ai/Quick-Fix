@@ -7,7 +7,7 @@ const cleanEmail = (email) => String(email || "").trim().toLowerCase();
 const cleanPhone = (phone) => String(phone || "").replace(/\D/g, "").slice(-10);
 const isCancelled = (status) => /^cancel/i.test(status || "");
 
-// slots being saved right now, so a double click can't slip through
+// person + slot pairs being saved right now, so a double click can't slip through
 const busy = new Set();
 
 async function noDuplicateBooking(req, res, next) {
@@ -27,19 +27,20 @@ async function noDuplicateBooking(req, res, next) {
   if (isCancelled(booking.status)) return next();
 
   const slot = { serviceId: Number(booking.serviceId), date: booking.date, timeSlot: booking.timeSlot };
-  const key = JSON.stringify(slot);
+  const email = cleanEmail(booking.email);
+  const phone = cleanPhone(booking.phone);
+  // locked per person, so different customers never block each other
+  const keys = [email, phone].filter(Boolean).map((person) => JSON.stringify([slot, person]));
   const duplicate = () =>
     res.status(409).json({ message: "You have already booked this service for this date and time." });
 
-  if (busy.has(key)) {
-    return res.status(409).json({ message: "This slot is being booked. Please try again." });
+  if (keys.some((key) => busy.has(key))) {
+    return res.status(409).json({ message: "Your booking is already being saved. Please wait." });
   }
-  busy.add(key);
-  res.on("close", () => busy.delete(key));
+  keys.forEach((key) => busy.add(key));
+  res.on("close", () => keys.forEach((key) => busy.delete(key)));
 
   const sameSlot = await Booking.find(slot);
-  const email = cleanEmail(booking.email);
-  const phone = cleanPhone(booking.phone);
 
   const found = sameSlot.some(
     (b) =>
