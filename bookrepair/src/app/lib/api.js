@@ -1,8 +1,9 @@
 import axios from "axios";
 
-// this is the JSON Server that runs with:  npm run api
+// quickfix-api (or JSON Server with: npm run api) on port 4000.
+// Set NEXT_PUBLIC_API_URL to use another address, for example after deploying.
 const api = axios.create({
-  baseURL: "http://localhost:4000",
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000",
 });
 
 export default api;
