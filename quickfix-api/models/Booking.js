@@ -16,6 +16,7 @@ const bookingSchema = new mongoose.Schema(
     address: String,
     customerName: { type: String, required: true },
     phone: { type: String, required: true },
+    email: String,
     status: { type: String, default: "Pending" },
     createdAt: { type: String, default: () => new Date().toISOString() },
   },
