@@ -36,12 +36,14 @@ async function listQuery(Model, req, res) {
     .forEach((field, i) => {
       sort[field] = orders[i] === "desc" ? -1 : 1;
     });
+  // bookings with the same date need a fixed order, or pages repeat and skip rows
+  if (!sort.id) sort.id = 1;
 
   let query = Model.find(filter).sort(sort);
 
   if (_page || _limit) {
-    const limit = Number(_limit) || 10;
-    const page = Number(_page) || 1;
+    const limit = Math.max(Number(_limit) || 10, 1);
+    const page = Math.max(Number(_page) || 1, 1);
     query = query.skip(_start ? Number(_start) : (page - 1) * limit).limit(limit);
   } else if (_start) {
     query = query.skip(Number(_start));
