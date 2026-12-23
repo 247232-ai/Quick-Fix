@@ -1,0 +1,167 @@
+{
+ "services": [
+  {
+   "id": 1,
+   "name": "Phone Screen Replacement",
+   "category": "Mobile",
+   "price": 4500,
+   "duration": 60,
+   "warranty": 90,
+   "description": "Cracked or broken phone screen replaced with a quality panel."
+  },
+  {
+   "id": 2,
+   "name": "Phone Battery Replacement",
+   "category": "Mobile",
+   "price": 2500,
+   "duration": 30,
+   "warranty": 90,
+   "description": "New battery fitted and tested."
+  },
+  {
+   "id": 3,
+   "name": "Charging Port Repair",
+   "category": "Mobile",
+   "price": 1500,
+   "duration": 45,
+   "warranty": 30,
+   "description": "Loose or faulty charging port repaired."
+  },
+  {
+   "id": 4,
+   "name": "Laptop Battery Replacement",
+   "category": "Laptop",
+   "price": 6000,
+   "duration": 45,
+   "warranty": 180,
+   "description": "New battery fitted and tested."
+  },
+  {
+   "id": 5,
+   "name": "Laptop Screen Replacement",
+   "category": "Laptop",
+   "price": 12000,
+   "duration": 90,
+   "warranty": 90,
+   "description": "Damaged display replaced."
+  },
+  {
+   "id": 6,
+   "name": "Windows and Software Setup",
+   "category": "Laptop",
+   "price": 2000,
+   "duration": 90,
+   "warranty": 7,
+   "description": "Windows, drivers and essential software installed."
+  },
+  {
+   "id": 7,
+   "name": "AC Gas Refill",
+   "category": "AC & Cooling",
+   "price": 5500,
+   "duration": 90,
+   "warranty": 30,
+   "description": "Gas refill and full cooling check."
+  },
+  {
+   "id": 8,
+   "name": "AC General Service",
+   "category": "AC & Cooling",
+   "price": 2500,
+   "duration": 60,
+   "warranty": 15,
+   "description": "Filter and coil cleaning."
+  },
+  {
+   "id": 9,
+   "name": "AC Installation",
+   "category": "AC & Cooling",
+   "price": 4000,
+   "duration": 120,
+   "warranty": 30,
+   "description": "Split AC fitted and tested."
+  },
+  {
+   "id": 10,
+   "name": "Leaking Tap Repair",
+   "category": "Plumbing",
+   "price": 800,
+   "duration": 30,
+   "warranty": 15,
+   "description": "Dripping tap repaired or replaced."
+  },
+  {
+   "id": 11,
+   "name": "Drain Unblocking",
+   "category": "Plumbing",
+   "price": 1500,
+   "duration": 45,
+   "warranty": 7,
+   "description": "Blocked sink or drain cleared."
+  },
+  {
+   "id": 12,
+   "name": "Water Motor Repair",
+   "category": "Plumbing",
+   "price": 3000,
+   "duration": 90,
+   "warranty": 30,
+   "description": "Water pump checked and repaired."
+  },
+  {
+   "id": 13,
+   "name": "Ceiling Fan Repair",
+   "category": "Electrical",
+   "price": 1200,
+   "duration": 45,
+   "warranty": 30,
+   "description": "Noisy or slow fan repaired."
+  },
+  {
+   "id": 14,
+   "name": "Switch and Socket Replacement",
+   "category": "Electrical",
+   "price": 600,
+   "duration": 30,
+   "warranty": 30,
+   "description": "Faulty switches and sockets replaced."
+  },
+  {
+   "id": 15,
+   "name": "Wiring Fault Check",
+   "category": "Electrical",
+   "price": 2000,
+   "duration": 60,
+   "warranty": 15,
+   "description": "Short circuits and tripping traced and fixed."
+  },
+  {
+   "id": 16,
+   "name": "LED TV Repair",
+   "category": "TV & Appliances",
+   "price": 3500,
+   "duration": 90,
+   "warranty": 60,
+   "description": "Picture, sound and power faults repaired."
+  },
+  {
+   "id": 17,
+   "name": "Washing Machine Repair",
+   "category": "TV & Appliances",
+   "price": 2500,
+   "duration": 90,
+   "warranty": 30,
+   "description": "Motor, drain and spin problems fixed."
+  },
+  {
+   "id": 18,
+   "name": "Refrigerator Repair",
+   "category": "TV & Appliances",
+   "price": 3000,
+   "duration": 90,
+   "warranty": 30,
+   "description": "Cooling faults diagnosed and repaired."
+  }
+ ],
+ "bookings": []
+}
