@@ -38,9 +38,9 @@ function BookPage() {
         showToast(`Booking received! Your reference is ${bookingRef(response.data.id)}`, "success");
         router.push(`/bookings/${response.data.id}`);
       })
-        .catch((error) => {
+      .catch((error) => {
         console.log("Error adding booking:", error);
-        showToast(error.response?.data?.message || "Could not create the booking. Try again.", "error");
+        showToast(getErrorMessage(error, "Could not create the booking. Try again."), "error");
         setSubmitting(false);
       });
   }

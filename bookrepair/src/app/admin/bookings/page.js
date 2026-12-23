@@ -90,7 +90,7 @@ function AdminBookings() {
       })
       .catch((error) => {
         console.log("error changing status", error);
-        showToast("Could not change the status", "error");
+        showToast(getErrorMessage(error, "Could not change the status"), "error");
       });
   }
 
@@ -113,7 +113,7 @@ function AdminBookings() {
       })
       .catch((error) => {
         console.log("error deleting booking", error);
-        showToast("Could not delete the booking", "error");
+        showToast(getErrorMessage(error, "Could not delete the booking"), "error");
       });
   }
 

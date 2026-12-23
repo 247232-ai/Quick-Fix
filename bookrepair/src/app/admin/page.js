@@ -35,7 +35,7 @@ function AdminDashboard() {
   // money earned = price of the completed bookings
   const revenue = bookings
     .filter((booking) => booking.status === "Completed")
-    .reduce((total, booking) => total + booking.price, 0);
+    .reduce((total, booking) => total + (Number(booking.price) || 0), 0);
 
   return (
     <div className="container py-5">

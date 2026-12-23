@@ -23,6 +23,9 @@ export function getIcon(category) {
 }
 
 export function formatPrice(value) {
+  if (value === undefined || value === null || Number.isNaN(Number(value))) {
+    return "Not set";
+  }
   return "Rs " + Number(value).toLocaleString("en-US");
 }
 
@@ -56,7 +59,8 @@ export function canChange(booking) {
 
 export function getErrorMessage(error, fallback) {
   if (error.code === "ERR_NETWORK") {
-    return "Cannot connect to the server. Please start JSON Server with: npm run api";
+    return "Cannot connect to the server. Please make sure the API is running.";
   }
-  return fallback;
+  // the API explains the reason, e.g. "You have already booked this service..."
+  return error.response?.data?.message || fallback;
 }

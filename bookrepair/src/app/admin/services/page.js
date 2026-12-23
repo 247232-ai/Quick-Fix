@@ -46,7 +46,7 @@ function AdminServices() {
         })
         .catch((error) => {
           console.log("error updating service", error);
-          showToast("Could not update the service", "error");
+          showToast(getErrorMessage(error, "Could not update the service"), "error");
           setSubmitting(false);
         });
       return;
@@ -61,7 +61,7 @@ function AdminServices() {
       })
       .catch((error) => {
         console.log("error adding service", error);
-        showToast("Could not add the service", "error");
+        showToast(getErrorMessage(error, "Could not add the service"), "error");
         setSubmitting(false);
       });
   }
@@ -85,7 +85,7 @@ function AdminServices() {
       })
       .catch((error) => {
         console.log("error deleting service", error);
-        showToast("Could not delete the service", "error");
+        showToast(getErrorMessage(error, "Could not delete the service"), "error");
       });
   }
 

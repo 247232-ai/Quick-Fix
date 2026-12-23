@@ -46,7 +46,7 @@ function BookingDetails() {
       })
       .catch((error) => {
         console.log("error cancelling booking", error);
-        showToast("Could not cancel the booking", "error");
+        showToast(getErrorMessage(error, "Could not cancel the booking"), "error");
       });
   }
 
@@ -69,7 +69,7 @@ function BookingDetails() {
 
   return (
     <div className="container py-4">
-      <Link href={`/track?phone=${booking.phone}`} className="btn btn-outline-dark mb-3">
+      <Link href={`/track?phone=${encodeURIComponent(booking.phone)}`} className="btn btn-outline-dark mb-3">
         <i className="fa-solid fa-arrow-left me-2"></i>
         All My Bookings
       </Link>
