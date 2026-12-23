@@ -35,17 +35,17 @@ function EditBooking() {
   function handleUpdate(data) {
     setSubmitting(true);
 
-    // PUT replaces the whole booking, so we keep the old fields (status, createdAt...)
+    // PATCH sends only the form fields, so a status changed by the admin is not overwritten
     api
-      .put(`/bookings/${id}`, { ...booking, ...data })
+      .patch(`/bookings/${id}`, data)
       .then((response) => {
         console.log("Updated booking:", response.data);
         showToast("Booking updated successfully!", "success");
         router.push(`/bookings/${id}`);
       })
-            .catch((error) => {
+      .catch((error) => {
         console.log("Error updating booking:", error);
-        showToast(error.response?.data?.message || "Could not update the booking. Try again.", "error");
+        showToast(getErrorMessage(error, "Could not update the booking. Try again."), "error");
         setSubmitting(false);
       });
   }
