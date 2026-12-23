@@ -1,35 +1,33 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import api from "../lib/api";
 import ServiceCard from "../components/ServiceCard";
 import Loader from "../components/Loader";
 import { CATEGORIES, getErrorMessage } from "../lib/helpers";
 
-function ServicesPage() {
+function ServicesList() {
+  const searchParams = useSearchParams();
+
   const [services, setServices] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState(""); // which filters the list on screen belongs to
   const [error, setError] = useState("");
 
-  const [ready, setReady] = useState(false);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("");
+  // ?category= is in the url when coming from the home page
+  const [category, setCategory] = useState(searchParams.get("category") || "");
   const [sort, setSort] = useState("default");
 
-  // 1. Read ?category= from the url (coming from the home page)
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setCategory(params.get("category") || "");
-    setReady(true);
-  }, []);
+  const [attempt, setAttempt] = useState(0); // goes up on every Search click, so it can retry
 
-  // 2. Load the services again whenever the search, category or sort changes
-  useEffect(() => {
-    if (!ready) return;
+  const queryKey = JSON.stringify([search, category, sort, attempt]);
+  const loading = loadedKey !== queryKey;
 
-    setLoading(true);
-    setError("");
+  // Load the services again whenever the search, category or sort changes
+  useEffect(() => {
+    let ignore = false; // true when the filters changed before this answer arrived
 
     const params = {};
     if (search) {
@@ -47,19 +45,27 @@ function ServicesPage() {
     api
       .get("/services", { params: params })
       .then((response) => {
+        if (ignore) return;
         setServices(response.data);
-        setLoading(false);
+        setError("");
+        setLoadedKey(queryKey);
       })
       .catch((error) => {
+        if (ignore) return;
         console.log("error fetching services", error);
         setError(getErrorMessage(error, "Could not load the services. Please try again."));
-        setLoading(false);
+        setLoadedKey(queryKey);
       });
-  }, [ready, search, category, sort]);
+
+    return () => {
+      ignore = true;
+    };
+  }, [search, category, sort, queryKey]);
 
   function handleSearch(e) {
     e.preventDefault();
     setSearch(searchInput.trim());
+    setAttempt((count) => count + 1);
   }
 
   function resetFilters() {
@@ -147,6 +153,15 @@ function ServicesPage() {
         </>
       )}
     </div>
+  );
+}
+
+// useSearchParams needs a Suspense around it
+function ServicesPage() {
+  return (
+    <Suspense fallback={<Loader text="Loading services..." />}>
+      <ServicesList />
+    </Suspense>
   );
 }
 
