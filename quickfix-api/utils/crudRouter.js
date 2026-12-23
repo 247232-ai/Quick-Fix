@@ -2,6 +2,19 @@ const express = require("express");
 const getNextId = require("./getNextId");
 const listQuery = require("./listQuery");
 
+// Two requests at the same moment can pick the same next id. The unique index
+// rejects the second one, so we try again with a new id.
+async function createWithId(Model, data) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await Model.create({ ...data, id: await getNextId(Model) });
+    } catch (error) {
+      const idTaken = error.code === 11000 && error.keyPattern?.id;
+      if (!idTaken || attempt === 20) throw error;
+    }
+  }
+}
+
 // Adds the CRUD routes that services and bookings both need.
 function crudRouter(Model, validate, ...checks) {
   const router = express.Router();
@@ -21,7 +34,7 @@ function crudRouter(Model, validate, ...checks) {
 
   router.post("/", validate, ...checks, async (req, res) => {
     const { _id, id, ...data } = req.body;
-    const item = await Model.create({ ...data, id: await getNextId(Model) });
+    const item = await createWithId(Model, data);
     res.status(201).json(item);
   });
 
